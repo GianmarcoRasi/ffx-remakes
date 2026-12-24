@@ -20,55 +20,79 @@ def cell(s):
 def write():
     projects = load("registry.json")["projects"]
     builds = {b["project"]: b for b in load("catalogue/builds.json")}
-    s = f"""# FFX remakes
+    s = """# FFX remakes
 
-Fan remakes, engine ports and decompilations of Final Fantasy X and X-2, started on 2026-12-24. The mods are in a repository of their own, `ffx-mods`.
+Fan-made ways to play, rebuild and study **Final Fantasy X and X-2**: PC ports, remakes on modern engines, and decompilations, gathered in one place.
 
-- **`submodules/`** has the source code of all {len(projects)} projects, each a git submodule pinned to the version collected. They belong to their authors, under their own licences.
-- **`remakes/`** has the ready-to-run Windows builds of the {len(builds)} projects that publish one. Git ignores it, so a fresh clone starts without them.
-- **[The catalogue](catalogue/remakes.md)** describes each project: what it is, how far along it is, what it needs and how to start it.
-- **[Others found](catalogue/others.md)** lists related projects that aren't collected here.
+Everything here belongs to its authors. This repository links to their work and holds no copies of it, and none of the projects includes the game: you need your own copy.
 
-None of them includes the game. Each needs your own copy, and which one differs: see "Needs" below.
+Looking for mods for the HD Remaster instead? See [ffx-mods](https://github.com/GianmarcoRasi/ffx-mods).
 
-## Projects
+## Which one is for you?
 
-| Folder | Official name | Kind | What it is | State on 2026-12-24 | Needs | Licence | Build |
-|---|---|---|---|---|---|---|---|
+| You want to | Take | You need |
+|---|---|---|
+| Play the PS2 version on a PC, in higher resolution | [ffx-recomp](https://github.com/Squall1904/ffx-recomp) | A European PS2 disc image |
+| Play the HD Remaster with new graphics and a new interface | [ffx-unity](https://github.com/clankercode/ffx-unity) | The Steam version |
+| Play the HD Remaster in 64 bits, or edit its data | [ffx-rust](https://github.com/finalpantasy/ffx-rust) | The Steam version |
+| Make a remake of your own | [gd-ffx](https://github.com/yutamago/gd-ffx) | The Steam version |
+| Read how the game's code works | [final-fantasy-x-decomp](https://github.com/khasinski/final-fantasy-x-decomp) for FFX, [Dressphere](https://github.com/alainlacroix102/Dressphere) for X-2 | A PS2 disc image, to build it |
+
+**[The catalogue](catalogue/remakes.md)** has more on each one: how far along it is, what it needs, how to start it and where it keeps your saves.
+
+## All projects
+
+As they stood on 2026-12-24.
+
+| Project | Kind | What it is | State | Download | Licence |
+|---|---|---|---|---|---|
 """
     for p in projects:
-        b = builds.get(p["name"])
-        s += (f'| [{p["name"]}](submodules/{p["name"]}) | [{p["official"]}]({p["url"][:-4]}) | {p["kind"]} | {cell(p["description"])} | '
-              f'{cell(p["state"])} | {cell(p["needs"])} | {p["licence"]} | {b["tag"] if b else ""} |\n')
+        author, name = p["official"].split("/")
+        page, b = p["url"][:-4], builds.get(p["name"])
+        get = f'[{b["tag"]}]({page}/releases)' if b else "Source code only"
+        s += f'| [{name}]({page}) by {author} | {p["kind"]} | {cell(p["description"])} | {cell(p["state"])} | {get} | {p["licence"]} |\n'
     s += """
-## Names and updates
+"None" under Licence means GitHub recognises no licence, so ask the author before you reuse or share the files. Smaller projects, such as blitzball recreations, are in [others found](catalogue/others.md).
 
-Every folder is named `author-name`, in lowercase with hyphens. [registry.json](registry.json) links each of those names to the official one and its address.
+## Before you play
 
-```
-python scripts/update.py                  # what has a newer version
-python scripts/update.py --apply          # fetch the new source code, and look for new builds
-python scripts/fetch_builds.py            # download the builds that aren't in remakes/ yet
-```
+- **Back up your saves.** `finalpantasy/ffx-rust` uses the same saves and settings as the normal game.
+- Most of these are early versions, and none has been tested for this list. A Windows Defender scan of the source code and the Windows builds found no threats on 2026-12-24, but that is no guarantee, and it doesn't cover later versions.
 
-- `update.py --apply` changes the folders but doesn't commit, so `git status` then shows which projects moved.
-- `fetch_builds.py` checks each download against the checksum GitHub publishes, then unpacks it into `remakes/<name>/<version>/`. It never starts anything.
-- A new build goes beside the old one, which is never deleted: `squall1904-ffx-recomp` keeps its saves inside its own folder.
+## Getting the whole collection
 
-## Before running a build
-
-- Windows Defender found no threats in the source code or the builds on 2026-12-24. That lowers the risk but doesn't prove they are safe, and it doesn't cover later versions. None of them has been started or tested here.
-- Read the project's own guide first; the catalogue links it. Back up your saves before pointing any of them at your game.
-
-## Getting everything on another PC
+You need [Git](https://git-scm.com/) and Python 3.9 or newer.
 
 ```
+git clone https://github.com/GianmarcoRasi/ffx-remakes.git
+cd ffx-remakes
 git -c core.longpaths=true submodule update --init --jobs 4
 git -C submodules/clankercode-ffx-unity submodule update --init --depth 1
 python scripts/fetch_builds.py
 ```
 
-The first command downloads about 3 GB, as the projects come with their full history. The second gets the two projects FFX Unity is built from.
+The third command downloads every project's source code with its history, about 3 GB. The fourth gets the two projects FFX Unity is built from. The last one downloads the ready-to-run Windows builds and unpacks them, about 1.1 GB, without starting anything.
+
+| Folder or file | What it holds |
+|---|---|
+| `submodules/` | Each project's source code, as a git submodule pinned to one version |
+| `remakes/` | The Windows builds. It appears once you run `fetch_builds.py`, and isn't part of the repository |
+| `catalogue/` | The catalogue, other projects found, and the list of builds |
+| `registry.json` | Links each folder's name, `author-name`, to the project's official name and address |
+| `scripts/` | Download, update and README scripts |
+
+To see which projects have newer versions, run `python scripts/update.py`. Add `--apply` to fetch them, which also needs the [GitHub CLI](https://cli.github.com/), signed in. A new build goes beside the old one, which is never deleted, as `ffx-recomp` keeps its saves inside its own folder.
+
+## Suggesting a project or a correction
+
+Is a project missing, or a description out of date? [Open an issue](https://github.com/GianmarcoRasi/ffx-remakes/issues). If you're the author of something listed here and want it changed or taken off the list, open one too.
+
+`README.md` is written by `scripts/readme.py`, so pull requests should change `registry.json` or that script.
+
+---
+
+This is an unofficial fan project, not made, endorsed or supported by Square Enix. Final Fantasy is a trademark of Square Enix.
 """
     (ROOT / "README.md").write_text(s, encoding="utf-8", newline="\n")
 
