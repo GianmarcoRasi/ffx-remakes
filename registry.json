@@ -1,0 +1,85 @@
+{
+ "naming": "name is author-name from the official name: lowercase, with every run of other characters turned into a hyphen",
+ "projects": [
+  {
+   "name": "finalpantasy-ffx-rust",
+   "official": "finalpantasy/ffx-rust",
+   "url": "https://github.com/finalpantasy/ffx-rust.git",
+   "licence": "Apache-2.0",
+   "kind": "Port",
+   "description": "The HD Remaster rebuilt in Rust as a 64-bit PC program, with modding tools and an editor",
+   "state": "Playable, early test build",
+   "needs": "FFX HD Remaster on Steam"
+  },
+  {
+   "name": "yutamago-ffx-rust",
+   "official": "yutamago/ffx-rust",
+   "url": "https://github.com/yutamago/ffx-rust.git",
+   "licence": "Apache-2.0",
+   "kind": "Port",
+   "description": "The Rust rewrite of the HD Remaster that gd-ffx and FFX Unity build on",
+   "state": "In progress, for developers",
+   "needs": "FFX HD Remaster on Steam"
+  },
+  {
+   "name": "yutamago-gd-ffx",
+   "official": "yutamago/gd-ffx",
+   "url": "https://github.com/yutamago/gd-ffx.git",
+   "licence": "Apache-2.0",
+   "kind": "Remake front end",
+   "description": "Godot 4 front end for ffx-rust, aimed at a community-made remake",
+   "state": "In progress, build it yourself",
+   "needs": "FFX HD Remaster on Steam"
+  },
+  {
+   "name": "clankercode-ffx-unity",
+   "official": "clankercode/ffx-unity",
+   "url": "https://github.com/clankercode/ffx-unity.git",
+   "licence": "Unlicense",
+   "kind": "Remake front end",
+   "description": "Unity front end for ffx-rust with new lighting, high frame rates, a new interface and Lua mods",
+   "state": "Playable, active development",
+   "needs": "FFX HD Remaster on Steam"
+  },
+  {
+   "name": "finalpantasy-sin-and-spira-recomp",
+   "official": "finalpantasy/sin-and-spira-recomp",
+   "url": "https://github.com/finalpantasy/sin-and-spira-recomp.git",
+   "licence": "None",
+   "kind": "Test project",
+   "description": "Windows graphics and timing tests for the Rust engine",
+   "state": "Not a game to play; archived by its author",
+   "needs": "FFX HD Remaster on Steam, for the game tests"
+  },
+  {
+   "name": "squall1904-ffx-recomp",
+   "official": "Squall1904/ffx-recomp",
+   "url": "https://github.com/Squall1904/ffx-recomp.git",
+   "licence": "See project",
+   "kind": "Port",
+   "description": "Native PC version of the PS2 game, translated from your own disc",
+   "state": "Playable, regular releases",
+   "needs": "PS2 European disc image"
+  },
+  {
+   "name": "khasinski-final-fantasy-x-decomp",
+   "official": "khasinski/final-fantasy-x-decomp",
+   "url": "https://github.com/khasinski/final-fantasy-x-decomp.git",
+   "licence": "MIT",
+   "kind": "Decompilation",
+   "description": "The PS2 game's code rewritten in C that compiles to the original",
+   "state": "All catalogued functions matched in C",
+   "needs": "PS2 PAL disc image, SCES_504.90"
+  },
+  {
+   "name": "alainlacroix102-dressphere",
+   "official": "alainlacroix102/Dressphere",
+   "url": "https://github.com/alainlacroix102/Dressphere.git",
+   "licence": "None",
+   "kind": "Decompilation",
+   "description": "The FFX-2 PS2 game's code rewritten in C that compiles to the original",
+   "state": "In progress: 95.6% of functions, 84.5% of code bytes",
+   "needs": "PS2 USA disc image of FFX-2"
+  }
+ ]
+}

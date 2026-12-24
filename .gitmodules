@@ -1,0 +1,24 @@
+[submodule "submodules/alainlacroix102-dressphere"]
+	path = submodules/alainlacroix102-dressphere
+	url = https://github.com/alainlacroix102/Dressphere.git
+[submodule "submodules/clankercode-ffx-unity"]
+	path = submodules/clankercode-ffx-unity
+	url = https://github.com/clankercode/ffx-unity.git
+[submodule "submodules/finalpantasy-ffx-rust"]
+	path = submodules/finalpantasy-ffx-rust
+	url = https://github.com/finalpantasy/ffx-rust.git
+[submodule "submodules/finalpantasy-sin-and-spira-recomp"]
+	path = submodules/finalpantasy-sin-and-spira-recomp
+	url = https://github.com/finalpantasy/sin-and-spira-recomp.git
+[submodule "submodules/khasinski-final-fantasy-x-decomp"]
+	path = submodules/khasinski-final-fantasy-x-decomp
+	url = https://github.com/khasinski/final-fantasy-x-decomp.git
+[submodule "submodules/squall1904-ffx-recomp"]
+	path = submodules/squall1904-ffx-recomp
+	url = https://github.com/Squall1904/ffx-recomp.git
+[submodule "submodules/yutamago-ffx-rust"]
+	path = submodules/yutamago-ffx-rust
+	url = https://github.com/yutamago/ffx-rust.git
+[submodule "submodules/yutamago-gd-ffx"]
+	path = submodules/yutamago-gd-ffx
+	url = https://github.com/yutamago/gd-ffx.git

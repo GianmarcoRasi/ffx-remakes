@@ -1,0 +1,29 @@
+[
+ {
+  "project": "finalpantasy-ffx-rust",
+  "tag": "v0.1.0-test4",
+  "published": "2026-12-18",
+  "name": "ffx-rust-v0.1.0-test4-win64.zip",
+  "size": 33367667,
+  "sha256": "fbc591a8f13fc2865d4f3659daeefad923f45c229efc745dd503bb6c6c12fa3c",
+  "url": "https://github.com/finalpantasy/ffx-rust/releases/download/v0.1.0-test4/ffx-rust-v0.1.0-test4-win64.zip"
+ },
+ {
+  "project": "clankercode-ffx-unity",
+  "tag": "v0.1.0",
+  "published": "2026-12-20",
+  "name": "FFXUnity-0.1.0-windows-x64.zip",
+  "size": 65805490,
+  "sha256": "20915b35e059c78c3b753f013e0c603bea356a517ffeea87f63fed987673c260",
+  "url": "https://github.com/clankercode/ffx-unity/releases/download/v0.1.0/FFXUnity-0.1.0-windows-x64.zip"
+ },
+ {
+  "project": "squall1904-ffx-recomp",
+  "tag": "v1.0.12",
+  "published": "2026-12-24",
+  "name": "ffx-recomp-1.0.12-windows-x64.zip",
+  "size": 96061609,
+  "sha256": "c31073c24db79d1c60d9dfb7550709c64d435928426fdca469fdab473dcd5544",
+  "url": "https://github.com/Squall1904/ffx-recomp/releases/download/v1.0.12/ffx-recomp-1.0.12-windows-x64.zip"
+ }
+]
